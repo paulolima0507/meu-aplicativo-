@@ -1,0 +1,57 @@
+
+:root, [data-tema="azul-executivo"] {
+  --azul-marinho: #0B1F3A; --azul-profundo: #12315C; --azul-medio: #1D4E89;
+  --azul-claro: #6FB1FC; --azul-gelo: #EAF2FB;
+  --cor-fundo: #0B1F3A; --cor-fundo-2: #081528; --cor-painel: #12315C;
+  --cor-painel-2: #173B6C; --cor-borda: rgba(111,177,252,.18);
+  --cor-texto: #F4F8FD; --cor-suave: #9DB6D6; --cor-destaque: #6FB1FC;
+  --raio: 20px; --sombra: 0 10px 30px rgba(3,10,24,.35);
+  --fonte: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--cor-fundo-2); }
+body { font-family: var(--fonte); color: var(--cor-texto); min-height: 100vh;
+  background: linear-gradient(180deg, var(--cor-fundo), var(--cor-fundo-2)) fixed;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; line-height: 1.4; }
+#app { max-width: 560px; margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 16px) 16px calc(92px + env(safe-area-inset-bottom)); }
+.topo { display: flex; align-items: flex-end; justify-content: space-between; margin: 8px 4px 20px; }
+.marca { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--cor-destaque); font-weight: 600; }
+h1 { font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+.pilula { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+  background: rgba(251,191,36,.16); color: #FBBF24; border: 1px solid rgba(251,191,36,.3); }
+.tela { display: none; }
+.tela--ativa { display: block; animation: entrada .28s ease both; }
+@keyframes entrada { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.cartao { background: var(--cor-painel); border: 1px solid var(--cor-borda); border-radius: var(--raio);
+  padding: 18px; margin-bottom: 14px; box-shadow: var(--sombra); }
+.destaque { background: linear-gradient(145deg, var(--azul-medio), var(--azul-profundo) 70%); }
+.titulo-cartao { font-size: 13px; font-weight: 600; color: var(--cor-suave); margin-bottom: 10px; }
+.valor { font-size: 38px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.suave { color: var(--cor-suave); font-size: 14px; }
+.pequeno { font-size: 12px; margin-top: 10px; }
+.dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px;
+  padding-top: 16px; border-top: 1px solid var(--cor-borda); }
+.dupla strong { display: block; font-size: 17px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.vazio { text-align: center; padding: 20px 8px; color: var(--cor-suave); font-size: 14px; }
+.campo { width: 100%; -webkit-appearance: none; appearance: none; background: var(--cor-painel-2);
+  color: var(--cor-texto); border: 1px solid var(--cor-borda); border-radius: 12px; padding: 13px 14px;
+  font: inherit; font-size: 16px; }
+.linha { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0;
+  border-bottom: 1px solid var(--cor-borda); font-size: 15px; }
+.linha:last-child { border-bottom: 0; padding-bottom: 0; }
+.linha span:last-child { color: var(--cor-suave); text-align: right; }
+.abas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; justify-content: center;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: rgba(8,21,40,.82);
+  -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px);
+  border-top: 1px solid var(--cor-borda); }
+.abas-lista { display: flex; width: 100%; max-width: 560px; }
+.aba { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0;
+  background: none; border: 0; color: var(--cor-suave); font: inherit; font-size: 11px; font-weight: 600; transition: color .2s; }
+.aba svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.aba--ativa { color: var(--cor-destaque); }
+.aviso { position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 20;
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none; background: var(--azul-gelo);
+  color: var(--azul-marinho); padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; transition: .25s; }
+.aviso--visivel { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
