@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="azul-executivo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>P Lima Control</title>
+<meta name="theme-color" content="#0B1F3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="P Lima">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<link rel="icon" type="image/png" href="assets/icone-192.png">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div id="app">
+  <header class="topo">
+    <div><p class="marca">P Lima Control</p><h1 id="titulo-tela">Painel</h1></div>
+    <span id="offline" class="pilula" hidden>Offline</span>
+  </header>
+  <main>
+    <section id="tela-painel" class="tela tela--ativa">
+      <div class="cartao destaque">
+        <p class="titulo-cartao">Despesas do período atual</p>
+        <p class="valor" id="p-total">R$ 0,00</p>
+        <p class="suave" id="p-ciclo"></p>
+        <div class="dupla">
+          <div><span class="suave">Período anterior</span><strong id="p-anterior">R$ 0,00</strong></div>
+          <div><span class="suave">Lançamentos</span><strong id="p-qtd">0</strong></div>
+        </div>
+      </div>
+      <div class="cartao"><p class="titulo-cartao">Comparação e categorias</p>
+        <p class="vazio">Os gráficos aparecerão aqui quando houver despesas registradas.</p></div>
+    </section>
+    <section id="tela-historico" class="tela">
+      <div class="cartao"><p class="vazio">Nenhuma despesa registrada ainda.</p></div>
+    </section>
+    <section id="tela-relatorios" class="tela">
+      <div class="cartao"><p class="vazio">Os relatórios usarão apenas dados reais do aplicativo.</p></div>
+    </section>
+    <section id="tela-ajustes" class="tela">
+      <div class="cartao">
+        <p class="titulo-cartao">Dia de início do ciclo financeiro</p>
+        <select id="dia-ciclo" class="campo" aria-label="Dia de início do ciclo"></select>
+        <p class="suave pequeno">Em meses sem esse dia, o ciclo começa no último dia do mês.</p>
+      </div>
+      <div class="cartao">
+        <p class="titulo-cartao">Sobre o aplicativo</p>
+        <div class="linha"><span>Versão</span><span id="i-versao"></span></div>
+        <div class="linha"><span>Banco de dados</span><span id="i-banco">Verificando…</span></div>
+        <div class="linha"><span>Categorias</span><span id="i-cats">-</span></div>
+        <div class="linha"><span>Armazenamento protegido</span><span id="i-persist">-</span></div>
+        <div class="linha"><span>Instalado na tela inicial</span><span id="i-inst">-</span></div>
+      </div>
+    </section>
+  </main>
+</div>
+<nav class="abas"><div class="abas-lista">
+  <button class="aba aba--ativa" data-tela="painel"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Painel</button>
+  <button class="aba" data-tela="historico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Histórico</button>
+  <button class="aba" data-tela="relatorios"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Relatórios</button>
+  <button class="aba" data-tela="ajustes"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Ajustes</button>
+</div></nav>
+<div id="aviso" class="aviso" role="status"></div>
+<script src="js/utilitarios.js"></script>
+<script src="js/banco-dados.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
