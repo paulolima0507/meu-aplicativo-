@@ -1,0 +1,16 @@
+
+(function () {
+  'use strict';
+  window.PLima = window.PLima || {};
+  var moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  function dois(n) { return n < 10 ? '0' + n : String(n); }
+  window.PLima.Util = {
+    formatarMoeda: function (centavos) { return moeda.format((Number(centavos) || 0) / 100); },
+    formatarData: function (d) { return dois(d.getDate()) + '/' + dois(d.getMonth() + 1) + '/' + d.getFullYear(); },
+    formatarHora: function (d) { return dois(d.getHours()) + ':' + dois(d.getMinutes()); },
+    gerarId: function () {
+      return (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+        : 'id-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    }
+  };
+})();
