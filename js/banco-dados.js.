@@ -1,0 +1,73 @@
+
+(function () {
+  'use strict';
+  window.PLima = window.PLima || {};
+  var NOME = 'plima-control', VERSAO = 1, promessa = null;
+  var CATEGORIAS = [
+    ['alimentacao', 'Alimentação', '#5AA9FF'], ['transporte', 'Transporte', '#38BDF8'],
+    ['saude', 'Saúde', '#34D399'], ['educacao', 'Educação', '#818CF8'],
+    ['lazer', 'Lazer', '#A78BFA'], ['compras', 'Compras', '#F472B6'],
+    ['assinaturas', 'Assinaturas', '#FBBF24'], ['moradia', 'Moradia', '#2DD4BF'],
+    ['academia', 'Academia e atividades físicas', '#FB923C'], ['outros', 'Outros', '#94A3B8']
+  ];
+
+  function abrir() {
+    if (promessa) return promessa;
+    promessa = new Promise(function (ok, erro) {
+      var p = indexedDB.open(NOME, VERSAO);
+      p.onupgradeneeded = function () {
+        var db = p.result;
+        var d = db.createObjectStore('despesas', { keyPath: 'id' });
+        d.createIndex('dataCompra', 'dataCompra');
+        d.createIndex('categoriaId', 'categoriaId');
+        d.createIndex('grupoParcelaId', 'grupoParcelaId');
+        var c = db.createObjectStore('categorias', { keyPath: 'id' });
+        var cfg = db.createObjectStore('configuracoes', { keyPath: 'chave' });
+        db.createObjectStore('aprendizado', { keyPath: 'termo' });
+        CATEGORIAS.forEach(function (x, i) {
+          c.put({ id: x[0], nome: x[1], cor: x[2], ordem: i, arquivada: false });
+        });
+        cfg.put({ chave: 'diaInicioCiclo', valor: 1 });
+      };
+      p.onsuccess = function () {
+        var db = p.result;
+        db.onversionchange = function () { db.close(); promessa = null; };
+        ok(db);
+      };
+      p.onerror = function () { erro(p.error); };
+    });
+    promessa.catch(function () { promessa = null; });
+    return promessa;
+  }
+
+  function executar(loja, modo, fn) {
+    return abrir().then(function (db) {
+      return new Promise(function (ok, erro) {
+        var tx = db.transaction(loja, modo), res;
+        var pedido = fn(tx.objectStore(loja));
+        pedido.onsuccess = function () { res = pedido.result; };
+        tx.oncomplete = function () { ok(res); };
+        tx.onerror = tx.onabort = function () { erro(tx.error); };
+      });
+    });
+  }
+
+  window.PLima.Banco = {
+    abrir: abrir,
+    obter: function (l, k) { return executar(l, 'readonly', function (s) { return s.get(k); }); },
+    listar: function (l) { return executar(l, 'readonly', function (s) { return s.getAll(); }); },
+    contar: function (l) { return executar(l, 'readonly', function (s) { return s.count(); }); },
+    salvar: function (l, r) { return executar(l, 'readwrite', function (s) { return s.put(r); }); },
+    remover: function (l, k) { return executar(l, 'readwrite', function (s) { return s.delete(k); }); },
+    lerConfig: function (chave, padrao) {
+      return this.obter('configuracoes', chave).then(function (r) { return r ? r.valor : padrao; });
+    },
+    gravarConfig: function (chave, valor) { return this.salvar('configuracoes', { chave: chave, valor: valor }); },
+    protegerArmazenamento: function () {
+      if (navigator.storage && navigator.storage.persist) {
+        return navigator.storage.persist().catch(function () { return false; });
+      }
+      return Promise.resolve(false);
+    }
+  };
+})();
